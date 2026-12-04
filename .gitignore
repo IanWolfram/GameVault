@@ -11,6 +11,11 @@ obj/
 *.log
 publish/
 
+## Local Docker credentials
+.env
+.env.*
+!.env.example
+
 ## OS
 .DS_Store
 Thumbs.db
