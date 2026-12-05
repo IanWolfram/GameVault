@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "The Hobby";
+}
+
+<h1 class="mb-3">Why video games?</h1>
+<p class="lead">
+    Video games are the one medium where you don't just watch a story &mdash; you take part in it.
+    They mix art, music, writing, engineering and competition into something you can share with friends anywhere in the world.
+</p>
+
+<div class="row g-4 my-4">
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 gv-card"><div class="card-body">
+            <h2 class="h5">&#129504; Problem solving</h2>
+            <p class="card-text small">Puzzle games like <em>Portal 2</em> reward lateral thinking and experimentation.</p>
+        </div></div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 gv-card"><div class="card-body">
+            <h2 class="h5">&#129309; Social</h2>
+            <p class="card-text small">Team games like <em>Counter-Strike 2</em> and <em>League of Legends</em> are built on communication.</p>
+        </div></div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 gv-card"><div class="card-body">
+            <h2 class="h5">&#128214; Storytelling</h2>
+            <p class="card-text small">RPGs like <em>The Witcher 3</em> tell stories that react to the choices you make.</p>
+        </div></div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 gv-card"><div class="card-body">
+            <h2 class="h5">&#127919; Mastery</h2>
+            <p class="card-text small">Games like <em>Celeste</em> and <em>Elden Ring</em> turn failure into steady, visible improvement.</p>
+        </div></div>
+    </div>
+</div>
+
+<h2 class="h4 mt-5">A very short history</h2>
+<ul class="list-group list-group-flush gv-timeline mb-4">
+    <li class="list-group-item"><strong>1972</strong> &mdash; <em>Pong</em> brings video games into arcades and homes.</li>
+    <li class="list-group-item"><strong>1985</strong> &mdash; The NES revives the home console market after the 1983 crash.</li>
+    <li class="list-group-item"><strong>1996</strong> &mdash; 3D games like <em>Super Mario 64</em> and <em>Quake</em> change how games are made.</li>
+    <li class="list-group-item"><strong>2004</strong> &mdash; Steam and online play make PC gaming a connected, digital hobby.</li>
+    <li class="list-group-item"><strong>2017</strong> &mdash; The Nintendo Switch blurs the line between home and handheld play.</li>
+    <li class="list-group-item"><strong>Today</strong> &mdash; Indie studios sit next to giant studios, and anyone can publish a game.</li>
+</ul>
+
+<h2 class="h4 mt-5">How we rate games</h2>
+<div class="table-responsive">
+    <table class="table table-hover align-middle gv-table">
+        <thead><tr><th>Score</th><th>Meaning</th></tr></thead>
+        <tbody>
+            <tr><td class="gv-rating">10</td><td>All-time favourite. We'd recommend it to anyone.</td></tr>
+            <tr><td class="gv-rating">8&ndash;9</td><td>Excellent. A few rough edges, but we kept coming back.</td></tr>
+            <tr><td class="gv-rating">6&ndash;7</td><td>Good fun, best for fans of the genre.</td></tr>
+            <tr><td class="gv-rating">1&ndash;5</td><td>Didn't click with us.</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<a class="btn btn-primary mt-2" asp-controller="Games" asp-action="Index">See our ratings &rarr;</a>

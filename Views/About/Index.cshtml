@@ -1,0 +1,46 @@
+@model TeamMember[]
+@{
+    ViewData["Title"] = "About Us";
+}
+
+<h1 class="mb-1">About Us</h1>
+<p class="text-body-secondary mb-4">
+    GameVault was built as our final project for web server development: an ASP.NET Core MVC site about a hobby we share.
+</p>
+
+<div class="row g-4">
+    @foreach (var member in Model)
+    {
+        <div class="col-md-6">
+            <div class="card h-100 gv-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="gv-avatar" aria-hidden="true">@member.Initials</div>
+                        <div>
+                            <h2 class="h5 mb-0">@member.Name</h2>
+                            <div class="text-body-secondary small">@member.Role</div>
+                        </div>
+                    </div>
+                    <p>@member.Bio</p>
+                    <p class="small mb-2"><strong>Favourite game:</strong> @member.FavoriteGame</p>
+                    <p class="small mb-1"><strong>Contributions:</strong></p>
+                    <ul class="small mb-0">
+                        @foreach (var item in member.Contributions)
+                        {
+                            <li>@item</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<h2 class="h4 mt-5">How the site is built</h2>
+<ul>
+    <li>ASP.NET Core MVC (.NET 8) with five controllers: Home, Games, Genres, Developers and About.</li>
+    <li>Entity Framework Core with SQL Server LocalDB. The <code>GameVaultContext</code> is registered in <code>Program.cs</code> and injected into controllers.</li>
+    <li>Normalized tables for Games, Genres, Developers and Platforms, created and seeded by EF Core migrations.</li>
+    <li>Bootstrap 5 and jQuery served from <code>wwwroot/lib</code>, with a custom dark theme in <code>site.css</code>.</li>
+    <li>Source control with Git and GitHub, using feature branches merged into <code>main</code>.</li>
+</ul>

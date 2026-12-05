@@ -1,0 +1,35 @@
+@model List<Genre>
+@{
+    ViewData["Title"] = "Genres";
+    var max = Model.Any() ? Model.Max(g => g.Games.Count) : 1;
+}
+
+<h1 class="mb-1">Genres</h1>
+<p class="text-body-secondary mb-4">How our collection breaks down. Select a genre to filter the games list.</p>
+
+<div class="row g-4">
+    @foreach (var genre in Model)
+    {
+        var pct = max == 0 ? 0 : genre.Games.Count * 100 / max;
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 gv-card">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h2 class="h5 mb-0">@genre.Name</h2>
+                        <span class="badge rounded-pill gv-badge">@genre.Games.Count</span>
+                    </div>
+                    <div class="progress mb-3" role="progressbar" aria-label="@genre.Name share" aria-valuenow="@pct" aria-valuemin="0" aria-valuemax="100" style="height: 6px;">
+                        <div class="progress-bar gv-progress" style="width: @pct%"></div>
+                    </div>
+                    <ul class="list-unstyled small mb-3">
+                        @foreach (var game in genre.Games.OrderByDescending(g => g.MyRating))
+                        {
+                            <li><a asp-controller="Games" asp-action="Details" asp-route-id="@game.Id">@game.Title</a></li>
+                        }
+                    </ul>
+                    <a class="btn btn-sm btn-outline-light mt-auto align-self-start" asp-controller="Games" asp-action="Index" asp-route-genreId="@genre.Id">View in table</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
