@@ -12,9 +12,6 @@ public class Game
     [Display(Name = "Released")]
     public int ReleaseYear { get; set; }
 
-    [Required, StringLength(60)]
-    public string Platform { get; set; } = string.Empty;
-
     [Range(1, 10)]
     [Display(Name = "My Rating")]
     public int MyRating { get; set; }
@@ -22,10 +19,14 @@ public class Game
     [StringLength(500)]
     public string? Description { get; set; }
 
-    // Foreign keys + navigation properties (Game belongs to one Genre and one Developer)
+    // Foreign keys + navigation properties (Game belongs to one Genre, one Developer and one Platform)
     public int GenreId { get; set; }
     public Genre? Genre { get; set; }
 
     public int DeveloperId { get; set; }
     public Developer? Developer { get; set; }
+
+    [Display(Name = "Platform")]
+    public int PlatformId { get; set; }
+    public Platform? Platform { get; set; }
 }

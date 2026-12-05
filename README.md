@@ -2,7 +2,22 @@
 
 An ASP.NET Core MVC website that documents one of my favorite hobbies: **video games**.
 
-Built for the Final Project (Check-in 3) — work in progress.
+Built for the Web Server Development Final Project.
+
+## Pages and controllers
+| Page | Route | Controller |
+|---|---|---|
+| Home (stats and top-rated games) | `/` | `HomeController` |
+| The Hobby | `/Home/Hobby` | `HomeController` |
+| Games: database table with search, filter and sort | `/Games` | `GamesController` |
+| Game details | `/Games/Details/{id}` | `GamesController` |
+| Genres | `/Genres` | `GenresController` |
+| Developers | `/Developers` | `DevelopersController` |
+| About Us (team info) | `/About` | `AboutController` |
+
+## Database
+Four tables: `Games`, `Genres`, `Developers`, `Platforms`. Each game has a foreign key to its genre, developer and platform. Names are unique.
+The migrations in `Migrations/` create the tables and seed 18 games.
 
 ## Tech
 - ASP.NET Core MVC (.NET 8)

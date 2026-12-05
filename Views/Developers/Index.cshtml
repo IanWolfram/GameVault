@@ -1,0 +1,40 @@
+@model List<Developer>
+@{
+    ViewData["Title"] = "Developers";
+}
+
+<h1 class="mb-1">Developers</h1>
+<p class="text-body-secondary mb-4">The studios behind the games in our vault.</p>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle gv-table">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(m => m[0].Name)</th>
+                <th>@Html.DisplayNameFor(m => m[0].Country)</th>
+                <th class="text-end">@Html.DisplayNameFor(m => m[0].FoundedYear)</th>
+                <th class="text-end">Games</th>
+                <th class="text-end">Avg. rating</th>
+                <th>Titles</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var dev in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@dev.Name</td>
+                    <td>@dev.Country</td>
+                    <td class="text-end">@dev.FoundedYear</td>
+                    <td class="text-end">@dev.Games.Count</td>
+                    <td class="text-end gv-rating">@(dev.Games.Any() ? dev.Games.Average(g => g.MyRating).ToString("0.0") : "–")</td>
+                    <td class="small">
+                        @foreach (var game in dev.Games.OrderBy(g => g.Title))
+                        {
+                            <a class="d-block" asp-controller="Games" asp-action="Details" asp-route-id="@game.Id">@game.Title</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

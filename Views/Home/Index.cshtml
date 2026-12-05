@@ -1,37 +1,76 @@
+@model HomeStatsViewModel
 @{
     ViewData["Title"] = "Home";
 }
 
 <section class="gv-hero rounded-4 p-5 mb-4 text-center">
     <h1 class="display-4 fw-bold">Welcome to GameVault</h1>
-    <p class="lead mb-0">
-        A personal vault of the video games I love &mdash; what I play, why it's great, and how I rate it.
+    <p class="lead mb-4">
+        A personal vault of the video games we love &mdash; what we play, why it's great, and how we rate it.
     </p>
+    <a class="btn btn-primary btn-lg me-2" asp-controller="Games" asp-action="Index">Browse the collection</a>
+    <a class="btn btn-outline-light btn-lg" asp-controller="Home" asp-action="Hobby">Why gaming?</a>
 </section>
+
+<div class="row g-3 mb-4 text-center">
+    <div class="col-6 col-md-3">
+        <div class="gv-stat rounded-3 p-3"><div class="gv-stat-value">@Model.GameCount</div><div class="text-body-secondary small">Games</div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="gv-stat rounded-3 p-3"><div class="gv-stat-value">@Model.GenreCount</div><div class="text-body-secondary small">Genres</div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="gv-stat rounded-3 p-3"><div class="gv-stat-value">@Model.DeveloperCount</div><div class="text-body-secondary small">Developers</div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="gv-stat rounded-3 p-3"><div class="gv-stat-value">@Model.AverageRating.ToString("0.0")</div><div class="text-body-secondary small">Average rating</div></div>
+    </div>
+</div>
+
+<h2 class="h4 mb-3">Top rated</h2>
+<div class="row g-4 mb-5">
+    @foreach (var game in Model.TopGames)
+    {
+        <div class="col-md-4">
+            <a class="text-decoration-none" asp-controller="Games" asp-action="Details" asp-route-id="@game.Id">
+                <div class="card h-100 gv-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <span class="badge text-bg-secondary">@game.Genre?.Name</span>
+                            <span class="gv-rating">@game.MyRating/10</span>
+                        </div>
+                        <h3 class="h5 card-title">@game.Title</h3>
+                        <p class="card-text text-body-secondary small mb-0">@game.Platform?.Name &middot; @game.ReleaseYear</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    }
+</div>
 
 <div class="row g-4">
     <div class="col-md-4">
-        <div class="card h-100 gv-card">
-            <div class="card-body">
-                <h2 class="h5 card-title">&#127942; My Collection</h2>
-                <p class="card-text">Browse favorite games stored in a SQL Server database, with genre, developer, platform and my rating.</p>
-            </div>
-        </div>
+        <a class="text-decoration-none" asp-controller="Games" asp-action="Index">
+            <div class="card h-100 gv-card"><div class="card-body">
+                <h2 class="h5 card-title">&#127942; The Collection</h2>
+                <p class="card-text">Every game in our SQL Server database, with genre, developer, platform and rating. Filter and sort it.</p>
+            </div></div>
+        </a>
     </div>
     <div class="col-md-4">
-        <div class="card h-100 gv-card">
-            <div class="card-body">
+        <a class="text-decoration-none" asp-controller="Genres" asp-action="Index">
+            <div class="card h-100 gv-card"><div class="card-body">
                 <h2 class="h5 card-title">&#127912; Genres</h2>
-                <p class="card-text">From open-world RPGs to precision platformers &mdash; see how my library breaks down by genre.</p>
-            </div>
-        </div>
+                <p class="card-text">From open-world RPGs to precision platformers &mdash; see how the library breaks down by genre.</p>
+            </div></div>
+        </a>
     </div>
     <div class="col-md-4">
-        <div class="card h-100 gv-card">
-            <div class="card-body">
-                <h2 class="h5 card-title">&#128100; About</h2>
-                <p class="card-text">Why gaming is my hobby, and a little about the person who built this site.</p>
-            </div>
-        </div>
+        <a class="text-decoration-none" asp-controller="About" asp-action="Index">
+            <div class="card h-100 gv-card"><div class="card-body">
+                <h2 class="h5 card-title">&#128100; About Us</h2>
+                <p class="card-text">Who built this site, what each of us worked on, and our favourite games.</p>
+            </div></div>
+        </a>
     </div>
 </div>

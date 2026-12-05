@@ -62,3 +62,45 @@ body {
     background-color: var(--gv-surface);
     border-color: rgba(255, 255, 255, 0.08) !important;
 }
+
+.gv-stat,
+.gv-filter {
+    background-color: var(--gv-surface);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gv-stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gv-accent-2);
+}
+
+.gv-badge {
+    background-color: var(--gv-accent);
+}
+
+.gv-progress {
+    background: linear-gradient(90deg, var(--gv-accent), var(--gv-accent-2));
+}
+
+.gv-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--gv-accent), var(--gv-accent-2));
+    flex-shrink: 0;
+}
+
+.gv-timeline .list-group-item {
+    background-color: transparent;
+    border-left: 2px solid var(--gv-accent);
+}
+
+a .gv-card {
+    color: var(--bs-body-color);
+}

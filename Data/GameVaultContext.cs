@@ -14,6 +14,7 @@ public class GameVaultContext : DbContext
     public DbSet<Game> Games => Set<Game>();
     public DbSet<Genre> Genres => Set<Genre>();
     public DbSet<Developer> Developers => Set<Developer>();
+    public DbSet<Platform> Platforms => Set<Platform>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -31,9 +32,20 @@ public class GameVaultContext : DbContext
             .HasForeignKey(g => g.DeveloperId)
             .OnDelete(DeleteBehavior.Restrict);
 
+        modelBuilder.Entity<Game>()
+            .HasOne(g => g.Platform)
+            .WithMany(x => x.Games)
+            .HasForeignKey(g => g.PlatformId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Genre>().HasIndex(x => x.Name).IsUnique();
+        modelBuilder.Entity<Developer>().HasIndex(x => x.Name).IsUnique();
+        modelBuilder.Entity<Platform>().HasIndex(x => x.Name).IsUnique();
+
         // Test data - inserted by the InitialCreate migration
         modelBuilder.Entity<Genre>().HasData(SeedData.Genres);
         modelBuilder.Entity<Developer>().HasData(SeedData.Developers);
+        modelBuilder.Entity<Platform>().HasData(SeedData.Platforms);
         modelBuilder.Entity<Game>().HasData(SeedData.Games);
     }
 }
